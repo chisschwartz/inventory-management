@@ -147,7 +147,7 @@ function AdminPage({ token, username, onLogout }) {
               <input autoComplete="off" id="new-email" onChange={(event) => setEmail(event.target.value)} required type="email" value={email} />
             </div>
             <div className="form-field">
-              <label htmlFor="new-password">Temporary password</label>
+              <label htmlFor="new-password">Password</label>
               <input autoComplete="new-password" id="new-password" minLength="8" onChange={(event) => setPassword(event.target.value)} required type="password" value={password} />
             </div>
             <div className="form-field">

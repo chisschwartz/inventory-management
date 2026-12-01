@@ -2,6 +2,7 @@ package com.tciproducts.labelinventory.config;
 
 import com.tciproducts.labelinventory.security.AuthTokenFilter;
 import com.tciproducts.labelinventory.models.repositories.UserRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -23,6 +24,12 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableMethodSecurity
 public class SecurityConfig {
 
+    @Value("${userDetails.adminname}")
+    private String adminName;
+
+    @Value("${userDetails.adminpass}")
+    private String adminPass;
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -30,16 +37,11 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder encoder, UserRepository userRepository) {
-        UserDetails admin = User.builder()
-                .username("Chris")
-                .password(encoder.encode("admin"))
-                .roles("ADMIN", "USER")
-                .build();
 
-        UserDetails user = User.builder()
-                .username("Tom")
-                .password(encoder.encode("user"))
-                .roles("USER")
+        UserDetails admin = User.builder()
+                .username(adminName)
+                .password(encoder.encode(adminPass))
+                .roles("ADMIN", "USER")
                 .build();
 
         UserDetailsService fallbackUsers = new InMemoryUserDetailsManager(admin, user);
